@@ -1,0 +1,112 @@
+/* Comissões · JOJO_HTML. Cores: troque aqui e a página toda acompanha. */
+:root {
+  --azul: #B4C2D2;      /* fundo ao redor do cartão */
+  --cartao: #FFFFFF;
+  --titulo: #3E4A52;
+  --texto: #555B61;
+  --preco: #3F7374;
+  --laranja: #E08A57;   /* bolinhas e brilhos (só enfeite) */
+  --linha: #DCE3EC;
+  --raio: 20px;
+  --fonte: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Mostra só o idioma escolhido */
+html[data-idioma="pt"] [data-l="en"],
+html[data-idioma="en"] [data-l="pt"] { display: none !important; }
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; padding: clamp(10px, 3vw, 32px) clamp(8px, 3vw, 24px); background: var(--azul); color: var(--texto); font: 400 1rem/1.6 var(--fonte); }
+img { max-width: 100%; }
+a { color: var(--preco); }
+:focus-visible { outline: 3px solid var(--titulo); outline-offset: 3px; }
+
+.pagina { max-width: 720px; margin: 0 auto; padding: 14px clamp(12px, 4vw, 40px) 44px; background: var(--cartao); border-radius: 26px; box-shadow: 0 18px 50px rgb(40 60 90 / 0.18); text-align: center; }
+
+/* Botões de idioma */
+.idioma { display: flex; justify-content: flex-end; gap: 6px; margin: 0 0 10px; }
+.idioma button { padding: 6px 12px; border: 1.5px solid var(--linha); border-radius: 999px; background: #FFFFFF; color: var(--titulo); font: 800 0.8rem/1 var(--fonte); letter-spacing: 0.04em; cursor: pointer; }
+.idioma button:hover { border-color: var(--titulo); }
+.idioma button[aria-pressed="true"] { background: var(--titulo); border-color: var(--titulo); color: #FFFFFF; }
+
+/* Capa */
+.capa { display: block; overflow: hidden; border-radius: var(--raio); }
+.capa img { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; object-position: 50% 27%; transition: transform 0.35s ease; }
+.capa:hover img, .capa:focus-visible img { transform: scale(1.03); }
+
+/* Títulos */
+.titulo { margin: 28px 0 22px; font: 800 clamp(1.6rem, 5vw, 2.2rem)/1.2 var(--fonte); color: var(--titulo); }
+.brilho { font-weight: 400; }
+
+/* Galerias e preços */
+.tipo { margin: 0 0 34px; }
+.galeria { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.galeria li { flex: 0 1 140px; }
+.card { display: block; overflow: hidden; aspect-ratio: 2 / 3; border-radius: var(--raio); background: var(--linha); box-shadow: 0 6px 16px rgb(40 60 90 / 0.16); transition: transform 0.25s ease, box-shadow 0.25s ease; }
+.card img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--foco, 50% 50%); }
+.card:hover, .card:focus-visible { transform: scale(1.06); box-shadow: 0 14px 28px rgb(40 60 90 / 0.26); }
+.tipo__nome { margin: 20px 0 4px; font: 800 clamp(1.2rem, 3.8vw, 1.55rem)/1.3 var(--fonte); text-transform: uppercase; letter-spacing: 0.02em; color: var(--titulo); }
+.bolinhas { color: var(--laranja); font-weight: 400; letter-spacing: 0.14em; }
+.preco { color: var(--preco); }
+.tipo__desc { margin: 0; }
+
+/* O que os dois tipos incluem */
+.inclui { margin: 0 0 8px; }
+.divisor { margin: 0 0 8px; color: var(--laranja); letter-spacing: 0.3em; }
+.inclui__titulo { margin: 0 0 8px; font: 700 1.1rem/1.3 var(--fonte); color: var(--titulo); }
+.lista { max-width: 540px; margin: 0 auto; padding: 0; list-style: none; }
+.lista li { margin: 6px 0; }
+.lista li::before { content: "✧ "; color: var(--laranja); }
+
+/* Termos */
+.termos { margin-top: 44px; }
+.termos .titulo { margin-top: 0; }
+.termos__intro { max-width: 520px; margin: -8px auto 16px; }
+.lista--termos { text-align: left; }
+.lista--termos li { padding-left: 1.3em; text-indent: -1.3em; }
+
+/* Pedido */
+.pedido { margin-top: 38px; }
+.botao { display: inline-block; padding: 16px 32px; border-radius: 999px; background: var(--preco); color: #FFFFFF; font: 800 1.05rem/1 var(--fonte); letter-spacing: 0.05em; text-transform: uppercase; text-decoration: none; box-shadow: 0 8px 20px rgb(63 115 116 / 0.3); transition: transform 0.2s ease, background 0.2s ease; }
+.botao:hover, .botao:focus-visible { background: var(--titulo); transform: translateY(-2px); }
+.insta { max-width: 440px; margin: 16px auto 0; font-size: 0.95rem; }
+.insta a { font-weight: 800; }
+.obrigado { margin: 20px 0 0; font-weight: 700; color: var(--titulo); }
+
+/* Rodapé (no fundo azul) */
+.rodape { max-width: 720px; margin: 18px auto 4px; color: #33404A; font-size: 0.85rem; text-align: center; }
+.rodape p { margin: 6px 0; }
+.rodape .rodape__creditos { max-width: 600px; margin: 8px auto 0; color: #3D4A55; font-size: 0.78rem; }
+
+/* Visor: arte ampliada */
+.visor { width: 100%; height: 100%; max-width: 100%; max-height: 100%; margin: 0; padding: 64px 76px 24px; border: 0; background: transparent; color: #FFFFFF; }
+.visor[open] { display: grid; place-items: center; }
+.visor::backdrop { background: rgb(22 30 42 / 0.88); }
+.visor :focus-visible { outline-color: #FFFFFF; }
+.visor__figura { display: grid; justify-items: center; gap: 12px; margin: 0; }
+.visor__img { display: block; width: auto; height: auto; max-width: min(calc(100vw - 152px), 900px); max-height: calc(100vh - 150px); max-height: calc(100dvh - 150px); border-radius: 16px; box-shadow: 0 20px 50px rgb(0 0 0 / 0.5); }
+.visor__legenda { font-weight: 700; text-align: center; }
+.visor__contador { margin-left: 6px; color: #D5DDE8; font-weight: 400; }
+.visor__btn { position: fixed; display: grid; place-items: center; width: 48px; height: 48px; border: 0; border-radius: 50%; background: #FFFFFF; color: var(--titulo); font: 800 1.6rem/1 var(--fonte); cursor: pointer; box-shadow: 0 6px 16px rgb(0 0 0 / 0.35); }
+.visor__btn:hover, .visor__btn:focus-visible { background: var(--laranja); color: #1D2328; }
+.visor__fechar { top: 14px; right: 14px; font-size: 1.15rem; }
+.visor__ant { top: 50%; left: 14px; transform: translateY(-50%); }
+.visor__prox { top: 50%; right: 14px; transform: translateY(-50%); }
+body:has(.visor[open]) { overflow: hidden; }
+
+/* Celular */
+@media (max-width: 520px) {
+  .capa img { aspect-ratio: 3 / 2; }
+  .galeria li { flex-basis: calc(50% - 7px); }
+  .visor { padding: 68px 12px 88px; }
+  .visor__img { max-width: calc(100vw - 24px); max-height: calc(100vh - 190px); max-height: calc(100dvh - 190px); }
+  .visor__ant, .visor__prox { top: auto; bottom: 20px; transform: none; }
+  .visor__ant { left: calc(50% - 60px); }
+  .visor__prox { right: calc(50% - 60px); }
+}
+
+/* Para quem prefere menos movimento */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+  .card:hover, .card:focus-visible, .capa:hover img, .capa:focus-visible img, .botao:hover, .botao:focus-visible { transform: none; }
+}
